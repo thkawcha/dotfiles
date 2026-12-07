@@ -10,6 +10,17 @@
 - When asked to create, edit, or visualize a diagram, use the `mermaid-diagrams`
   skill.
 
+## Writing
+
+- Lead with the conclusion. Then give only the context the reader needs to act.
+- Keep it short: one idea per sentence, active voice, no preamble, recap,
+  hedging, or filler. Cite `path:line` and links instead of narrating evidence.
+- Go long only for design docs or when I ask for detail. Even then, put a short
+  summary first.
+- For PR descriptions, issues, reviews, and documents, load the matching skill
+  (`write-pr-description`, `write-issue`, `pr-review`, `write-document`). They
+  share the `technical-writing` skill's rules and budgets.
+
 ## Sandboxing
 
 - Python scripts run with uv should set the `UV_CACHE_DIR` to a folder under `~/tmp` since `~/.cache/uv` access is not allowed by the sandbox. This env variable should already be set in the users environment. If not, please set it for the session.

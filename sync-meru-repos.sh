@@ -65,12 +65,16 @@ for repo in "$REPO_ROOT"/meru-*/; do
     # --force/--prune-tags so a tag that was moved or deleted on the remote
     # (e.g. "would clobber existing tag") updates cleanly instead of failing
     # the fetch deterministically.
-    retry "fetch"     git fetch --all --prune --prune-tags --force -q || ok=false
+    retry "fetch"     git fetch --all --prune --prune-tags --force --no-recurse-submodules -q || ok=false
     if $ok; then
         retry "checkout main" git checkout main -q || ok=false
     fi
     if $ok; then
-        retry "pull"  git pull --ff-only -q || ok=false
+        retry "pull"  git pull --ff-only --no-recurse-submodules -q || ok=false
+    fi
+    # Refresh the helper first; older versions initialize nested submodules.
+    if $ok && [ -f "$CHECKOUT_SCRIPT" ]; then
+        retry "build-infra" git submodule update --init ext/build-infra || ok=false
     fi
     if $ok; then
         if [ -f "$CHECKOUT_SCRIPT" ]; then

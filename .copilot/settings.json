@@ -30,12 +30,14 @@
     "Monthly limits are in place. Burst limit increases and guidance are available at https://aka.ms/copilot/burst"
   ],
   "contextTier": "default",
+  "defaultPermissionMode": "assisted",
   "disabledSkills": [],
   "editorMode": "normal",
   "effortLevel": "high",
+  "fusionTier": "high",
   "includeCoAuthoredBy": false,
   "logLevel": "all",
-  "model": "gpt-6-luna",
+  "model": "auto",
   "planContextTier": "long_context",
   "planEffortLevel": "extra high",
   "planModel": "gpt-6.1-sol",
@@ -48,7 +50,6 @@
       "gh": true,
       "git": true
     },
-    "enabled": false,
     "sandboxLspServers": true,
     "sandboxMcpServers": true,
     "userPolicy": {
@@ -103,5 +104,6 @@
   "voice": {
     "enabled": false,
     "selectedModel": "nemotron-3.5-asr-streaming-0.6b-generic-cpu:3"
-  }
+  },
+  "autoTier": "balance"
 }

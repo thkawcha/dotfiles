@@ -11,11 +11,21 @@ description: >-
 
 # PR Review
 
-Use the personal review standards in
-`~/.copilot/instructions/pr-review.instructions.md`. Load
-[review-checklist.md](references/review-checklist.md) for every full review and
-[context-and-evidence.md](references/context-and-evidence.md) when resolving PR
-intent, linked work, related PRs, or cross-repository evidence.
+Load [review-checklist.md](references/review-checklist.md) for every full review
+and [context-and-evidence.md](references/context-and-evidence.md) when resolving PR
+intent, linked work, related PRs, or cross-repository evidence. Load the
+`technical-writing` skill for the writing rules used in the output.
+
+## Review standards
+
+- Apply these rules only to review work. Don't turn them into implementation
+  requirements for unrelated coding tasks.
+- **Findings** are only actionable, high-confidence problems with correctness,
+  reliability, security, or compatibility. Cite the changed or affected code, the
+  triggering scenario, and the impact. Never present a hypothesis as fact.
+- **Advisories** are improvements to organization, reuse, documentation, tests, or
+  scope that are not defects. Keep them out of inline comments by default.
+- State when evidence is inaccessible or the review is incomplete.
 
 ## Inputs and authority
 
@@ -92,24 +102,38 @@ intent, linked work, related PRs, or cross-repository evidence.
 
 ## Output contract
 
-Return:
+Lead with the conclusion and keep only the sections that have content. Order:
 
-1. **Review target, intent, and limitations** - PR/base/head, What/Why/How
-   assessment, linked issue or work-item coverage, traceability warnings,
-   unverified context, reviewed/unreviewed scope, and other material limitations.
-2. **Findings** - only high-confidence defects, sorted by impact. Each finding
-   names severity, `path:line`, triggering conditions, impact, evidence, and a
-   focused fix direction.
-3. **Advisory improvements** - non-blocking organization, reuse, documentation,
-   test, observability, configuration, and PR-splitting suggestions with concrete
-   locations and tradeoffs.
-4. **Coverage recommendations** - missing unit/component/integration coverage and
-   specific E2E scenario, workload, fault, and assertion recommendations.
-5. **Related PRs** - links and why each is a precedent, overlap, conflict, or
-   duplicate; omit weak matches.
-6. **Compatibility and operations** - breaking-change status, migration or
-   rollback concerns, tracing, metrics, configuration, and documentation needs.
+1. **Verdict** (3 lines or fewer): the review target (PR, base SHA, head SHA), the
+   count of blocking findings, and the main risk. Use "No high-confidence
+   findings" when there are none. Never say the PR is approved or risk-free.
+2. **Findings**, sorted by impact. Use Conventional Comments form, 60 words or
+   fewer each:
 
-If there are no high-confidence findings, say so without claiming the PR is
-approved or risk-free. Keep unknowns explicit. Publish only after separate user
-authorization, revalidation of the PR head, and a final deduplication pass.
+   ```
+   **issue (blocking):** <subject> (`path:line`)
+
+   <trigger -> impact, with evidence>. <fix direction>.
+   ```
+
+   Lift the word budget only when a security or data-loss trace needs the steps.
+3. **Advisory**: up to 5 bullets, each with a label (`suggestion`, `question`,
+   `nitpick`, `todo`, `thought`), a non-blocking decoration, a location, and one
+   line on the tradeoff.
+4. **Coverage**: up to 5 bullets naming missing tests. For E2E gaps, name the
+   scenario, workload, fault, and assertion.
+5. **Context**: include only what applies:
+   - limitations: reviewed or unreviewed scope, unverified context, inaccessible
+     evidence
+   - What/Why/How or linked-work gaps
+   - related PRs, each with a link and its relation (precedent, overlap,
+     conflict, or duplicate)
+   - compatibility or operations notes
+
+Inline comments to publish use the same labels: `issue`, `suggestion`, `question`,
+`nitpick`, `todo`, `praise`, plus a `(blocking)` or `(non-blocking)` decoration.
+Keep each one to 3 sentences or fewer, say why, and address the code, not the
+author. Use `praise` only when it is specific and sincere.
+
+Draft by default. Publish only after separate user authorization, revalidation of
+the PR head, and a final deduplication pass against existing threads.

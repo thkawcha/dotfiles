@@ -23,7 +23,8 @@ Treat the headings as useful only when their contents are substantive:
 - **Why** identifies the user, operational, reliability, or maintenance problem
   and links supporting work when available.
 - **How** explains the design, important alternatives or constraints, rollout,
-  compatibility, and validation approach at the level needed to review risk.
+  and compatibility at the level needed to review risk. Do not report a missing
+  validation or test-results section; PR checks cover validation.
 
 Report missing or contradictory content as a traceability or reviewability gap.
 Do not invent intent from the implementation when the author has not stated it.
