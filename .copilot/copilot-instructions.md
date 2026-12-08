@@ -21,6 +21,12 @@
   (`write-pr-description`, `write-issue`, `pr-review`, `write-document`). They
   share the `technical-writing` skill's rules and budgets.
 
+## Code Style
+
+My code style rules live in one guide:
+`~/.copilot/instructions/code-style.instructions.md`. Read it before writing or
+editing code, and follow it in every repository. Do not copy its rules here.
+
 ## Sandboxing
 
 - Python scripts run with uv should set the `UV_CACHE_DIR` to a folder under `~/tmp` since `~/.cache/uv` access is not allowed by the sandbox. This env variable should already be set in the users environment. If not, please set it for the session.

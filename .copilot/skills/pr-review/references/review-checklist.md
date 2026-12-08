@@ -34,7 +34,14 @@ question; report only supported findings, advisories, and coverage gaps.
   for low-level primitives only when there are concrete consumers and no circular
   or upward dependency. Avoid moving feature-specific policy into a shared layer.
 
-## 4. API and compatibility
+## 4. Readability and style
+
+- Read `~/.copilot/instructions/code-style.instructions.md` and check the changed
+  code against every section that matches its language. That guide is the single
+  source of style rules; do not restate them here.
+- Report a style violation as an advisory improvement unless it hides a defect.
+
+## 5. API and compatibility
 
 Inspect changes to:
 
@@ -49,7 +56,7 @@ mixed-version behavior, rolling upgrade, downgrade/rollback, migration ordering,
 default behavior for old data/configuration, and removal timing for compatibility
 shims. Label breaking or behavior-changing contracts prominently.
 
-## 5. Tests and E2E coverage
+## 6. Tests and E2E coverage
 
 - Unit/component tests cover success, validation, boundaries, every changed failure
   branch, cancellation, retry exhaustion, duplicate requests, and partial lifecycle.
@@ -64,7 +71,7 @@ shims. Label breaking or behavior-changing contracts prominently.
 - Keep tests deterministic: observable completion instead of sleeps, controlled
   scheduling where available, and cleanup that does not mask the causal failure.
 
-## 6. Store consistency and failover
+## 7. Store consistency and failover
 
 - Identify the durable source of truth and every cache, projection, stream, or
   in-memory index derived from it.
@@ -78,7 +85,7 @@ shims. Label breaking or behavior-changing contracts prominently.
   reconciliation, including cleanup of orphaned or superseded state.
 - Ensure retry policies are bounded, cancellable, observable, and safe after close.
 
-## 7. LNM and asynchronous safety
+## 8. LNM and asynchronous safety
 
 - Every `lnm_task` has an intentional owner and lifetime; tasks are awaited, tracked,
   or deliberately detached through an established owner.
@@ -94,10 +101,12 @@ shims. Label breaking or behavior-changing contracts prominently.
 - Core/thread affinity, concurrent mutation, cancellation races, and shutdown
   interleavings are handled explicitly where relevant.
 
-## 8. Tracing, metrics, and operability
+## 9. Tracing, metrics, and operability
 
 - Important operations expose begin, success, failure, cancellation, retry, and
   state-transition evidence with useful identifiers and error details.
+- Tracepoint arguments follow the Tracing rules in
+  `~/.copilot/instructions/code-style.instructions.md`.
 - Operator-actionable failures and state changes use the component's operational
   trace convention; routine high-volume paths avoid noisy operational events.
 - Metrics cover new rates, failures, latency, backlog, capacity, or recovery state
@@ -107,7 +116,7 @@ shims. Label breaking or behavior-changing contracts prominently.
 - Logs and traces avoid secrets, credentials, unbounded payloads, and misleading
   success messages.
 
-## 9. Configuration and packaging
+## 10. Configuration and packaging
 
 - Search service configs, one-node variants, environment maps, parameter files,
   schemas, templates, deployment manifests, package lists, CMake install rules,
@@ -118,7 +127,7 @@ shims. Label breaking or behavior-changing contracts prominently.
 - Configuration changes have a rollout and rollback story and fail with actionable
   errors rather than silently using an unsafe fallback.
 
-## 10. Documentation and comments
+## 11. Documentation and comments
 
 - Public or user-visible behavior, API/configuration contracts, operational
   procedures, test instructions, and known limitations are updated.
@@ -127,7 +136,7 @@ shims. Label breaking or behavior-changing contracts prominently.
 - Documentation examples and commands match the implementation and current file paths.
 - Removed or renamed behavior is removed or clearly deprecated everywhere it appears.
 
-## 11. Cognitive scope and split strategy
+## 12. Cognitive scope and split strategy
 
 Assess independent dimensions rather than changed-line count:
 

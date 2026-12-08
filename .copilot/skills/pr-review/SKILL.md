@@ -13,8 +13,9 @@ description: >-
 
 Load [review-checklist.md](references/review-checklist.md) for every full review
 and [context-and-evidence.md](references/context-and-evidence.md) when resolving PR
-intent, linked work, related PRs, or cross-repository evidence. Load the
-`technical-writing` skill for the writing rules used in the output.
+intent, linked work, related PRs, or cross-repository evidence. Load
+`~/.copilot/instructions/code-style.instructions.md` for the code style rules,
+and the `technical-writing` skill for the writing rules used in the output.
 
 ## Review standards
 
