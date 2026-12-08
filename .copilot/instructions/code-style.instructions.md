@@ -44,6 +44,9 @@ conflict.
   `txn_res`, `apply_res`, or `copies_res`. Keep `_err` for plain `std::error_code`.
 - **Name `std::optional` variables with an `_opt` suffix**, for example
   `entry_opt`.
+- Parameters like conditional_results, option, expected, etc. should move the results
+  before using so that their values are clear and ownership is explicit. This avoids
+  the necessity of `*` or `->` operators which is error-prone and less readable.
 
 ### Logic & Complexity
 
@@ -60,6 +63,13 @@ conflict.
 - **Use existing helpers.** Before writing retry, wait, or conversion logic, search
   for an existing helper (for example, `invoke_with_retry_async`) and use it
   instead of a hand-written loop.
+
+### Reliable Collections
+
+- Transactions should always use a transaction guard or other RAII wrapper like the
+  stream publish wrapper to ensure that they are either committed or aborted.
+- Functions should construct such a wrapper like `rc_utils::transaction_guard txn{std::move(*txn_res)}`
+  immediately after creating the transaction and not maintain separate pointers.
 
 ### Tests
 
