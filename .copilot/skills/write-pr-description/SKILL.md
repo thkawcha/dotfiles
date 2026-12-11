@@ -19,6 +19,10 @@ Load the `technical-writing` skill and apply its rules, budget, and cut pass.
 
 ## Content
 
+Prose budgets below are defaults, not caps. Include the context and consequences
+a reviewer needs without opening earlier conversations; do not compress full
+sentences or omit meaningful detail to fit.
+
 | Part | Content | Budget |
 |---|---|---|
 | Title | Imperative and names the behavior change, e.g. "Raise resource-name limit to 128 bytes". Add a component prefix (i.e. "[SSM]") when applicable. | <=72 chars |
@@ -32,7 +36,8 @@ Load the `technical-writing` skill and apply its rules, budget, and cut pass.
   recording it in the PR. A limitation a reviewer must know about, such as
   coverage that only manual or E2E testing provides, goes under Limitations.
   If the template requires such a section, write one line and no commands.
-- With no template, use What, Why, and How as `###` headings.
+- With no template, use What, Why, and How as `###` headings when the description
+  has several parts. A short, single-purpose description can be a plain paragraph.
 - Write it as a permanent record. A future reader should understand why the change
   happened without opening the links.
 - Don't restate the title in What, narrate the commit history, or add a closing
@@ -46,5 +51,6 @@ Load the `technical-writing` skill and apply its rules, budget, and cut pass.
 3. Return the draft. Create the PR or edit its description only when the user
    asked for that write. Use the repository's PR skill (for example `pr-actions`)
    when one exists, and keep the template headings and any edits the user made.
-4. If the rules above are validated for some reason like the changes are too many and can't fit into the required
-   restrictions, please stop and report that to the user.
+4. If a complete description exceeds a default prose budget, return the finished
+   description with the necessary context rather than asking the user to shorten
+   or assemble it.

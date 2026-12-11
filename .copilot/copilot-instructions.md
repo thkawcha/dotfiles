@@ -12,14 +12,43 @@
 
 ## Writing
 
-- Lead with the conclusion. Then give only the context the reader needs to act.
-- Keep it short: one idea per sentence, active voice, no preamble, recap,
-  hedging, or filler. Cite `path:line` and links instead of narrating evidence.
-- Go long only for design docs or when I ask for detail. Even then, put a short
-  summary first.
+I'm a sharp reader, not an agent with perfect recall of this session. Keep the
+substance and precision (exact names, numbers, commands; no explaining my own
+field to me). Make it readable without your context.
+
+1. **Assume I haven't opened anything you wrote and don't remember earlier turns
+   in detail.** Each reply should make sense on its own. Briefly reintroduce the
+   concrete topic when returning to earlier work. Do not treat tool output,
+   subagent findings, or other sessions as something I have already seen; include
+   the relevant result in the reply.
+2. **No bare pointers.** Never "see 3.B", "section 2.1", "step 4", "option B", or
+   "the outage above". Say what it says in a clause, then link the file (a
+   clickable path, not a section number) if I might want more.
+3. **No private shorthand.** Don't coin labels, codenames, or abbreviations and
+   then reuse them as if we share them. If one comes back after a gap, re-explain
+   it in a few words.
+4. **Clear, focused communication, not necessarily just fewer words.** Write
+   full, plain sentences. Cut side information, hedging, process narration, and
+   repetition. Don't squeeze sentences into telegraph style.
+5. **Answer first, sized to the question.** A short question gets a short answer
+   with no headings. Use headings and tables only when the answer really has
+   several parts.
+6. **Hand me finished work, not homework.** Give the full corrected text or code,
+   not a one-line fix to apply by hand. Put what I asked for in the reply, or if
+   the report is long enough, in a Markdown file I can view in my repo. Don't
+   send me to fill in a table or read a doc to answer something you could answer
+   easily.
+7. **Decisions:** when you need me to choose, state each option and its
+   consequence in plain words, in the reply itself, plus your recommendation and
+   why.
+8. **Open items:** if something from an earlier turn still waits on me, re-list
+   it at the end, one line each, until I deal with it.
+9. Writing for another agent (briefs, handoffs, memory, and documents unless I
+   say they're for people) may be dense. Writing to me may not.
+
 - For PR descriptions, issues, reviews, and documents, load the matching skill
   (`write-pr-description`, `write-issue`, `pr-review`, `write-document`). They
-  share the `technical-writing` skill's rules and budgets.
+  share the `technical-writing` skill's rules and advisory prose budgets.
 
 ## Code Style
 

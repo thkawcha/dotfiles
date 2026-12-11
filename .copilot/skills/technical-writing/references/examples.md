@@ -1,11 +1,12 @@
 # Before/after examples
 
-Each pair shows the same facts. The "after" keeps the decision, evidence, risks,
-and next action, and drops everything else.
+The "after" examples keep the decision, evidence, risks, and next action without
+assuming the reader remembers another message. Identifiers and links here are
+illustrative.
 
 ## PR description
 
-Before (162 words):
+Before:
 
 > ### [What]
 > This PR makes a number of changes in order to improve the robustness of the
@@ -18,7 +19,7 @@ Before (162 words):
 > I updated the validation code, added tests, and updated docs. Overall, this should
 > provide a comprehensive fix.
 
-After (61 words):
+After:
 
 > ### [What]
 > Raise the resource-name limit from 63 to 128 bytes.
@@ -26,9 +27,9 @@ After (61 words):
 > The 63-byte limit rejects the generated name in `StatelessResource.test`.
 > Closes #8646.
 > ### [How]
-> - Update RM create validation and boundary tests.
-> - Add RM paths to the core FabricTest scope classifier.
-> - Limitation: downstream providers may still reject names over 63 bytes.
+> - Update resource-manager create validation and boundary tests.
+> - Add resource-manager paths to the core FabricTest scope classifier.
+> - Downstream providers may still reject names over 63 bytes.
 
 ## Issue
 
@@ -42,10 +43,10 @@ After:
 
 > **`space_scheduler.test` fails on main since abc1234**
 >
-> - Impact: core-ci is red for all PRs touching `src/prod/space`.
-> - Evidence: [build 12345](link), first failure at `scheduler.cpp:412`:
+> - Impact: core-ci fails for all PRs touching `src/prod/space`.
+> - Evidence: [build 12345](link) first fails at `scheduler.cpp:412` with
 >   `assert(capacity >= 0)`.
-> - Expected: test passes. Actual: fails 10/10 runs since abc1234.
+> - Expected / Actual: the test should pass, but it fails 10/10 runs since abc1234.
 > - Done when: the test passes on main and a regression test covers negative capacity.
 
 ## Review finding
@@ -60,10 +61,11 @@ Before:
 After:
 
 > **issue (blocking):** Cancellation leaves `open_promise_` unfulfilled
-> (`manager.cpp:210`).
+> ([`manager.cpp:210`](manager.cpp#L210)).
 >
-> On cancel, the early `co_return` at L214 skips `set_value`, so
-> `open_async()` callers hang. Fulfil the promise on the cancel path and add a
+> On cancellation, the early `co_return` in
+> [`manager.cpp:214`](manager.cpp#L214) skips `set_value`, so `open_async()`
+> callers hang. Fulfil the promise on the cancel path and add a
 > cancel-during-open test.
 
 ## Document section
@@ -79,3 +81,28 @@ After:
 >
 > Requests retry up to 5 times with exponential backoff (100 ms base, 5 s cap).
 > Non-idempotent RPCs never retry. Configure with `retry.max_attempts`.
+
+## Reply after a gap
+
+Before:
+
+> Use option B from section 3.B.
+
+After:
+
+> You can keep one shared communication section, which needs updating in one
+> place, or repeat the rules in every skill, which makes the skills independent
+> but harder to maintain. I recommend the shared section because these are
+> general communication preferences.
+
+## Reply using a tool finding
+
+Before:
+
+> As the checker showed, fix the warnings above.
+
+After:
+
+> The writing checker flags sentences longer than 30 words as advisory warnings.
+> The revised guidance keeps full sentences and needed context even when those
+> warnings remain; it no longer treats 30 words as a hard ceiling.

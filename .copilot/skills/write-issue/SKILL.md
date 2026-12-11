@@ -44,11 +44,14 @@ forms and search scope.
 - **Title:** symptom plus component, front-loaded. For example:
   "`space_scheduler.test` fails on main since abc1234". Keep it to 80 characters
   or fewer, and don't add "Bug:" unless the repository does.
-- **Body:** 150 words or fewer, plus links. Use bullets, in this order, and omit
-  any that don't apply:
+- **Body:** aim for 150 words, plus links; use more when needed to make the issue
+  understandable without earlier conversations. Use full sentences. When
+  several parts are needed, use bullets in this order and omit any that don't
+  apply:
     - **Impact:** who or what is affected, and how badly or how often.
-    - **Evidence:** links and the exact first error line. Quote up to 10 log lines
-      in a fenced block, and link the full log instead of pasting it.
+    - **Evidence:** state what the evidence establishes, then include its links
+      and the exact first error line. Quote up to 10 log lines in a fenced block,
+      and link the full log instead of pasting it.
     - **Expected / Actual**, or **Repro** steps (numbered) for bugs.
     - **Scope / constraints** for tasks: what must not change.
     - **Done when:** testable acceptance criteria.

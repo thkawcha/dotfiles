@@ -103,13 +103,16 @@ and the `technical-writing` skill for the writing rules used in the output.
 
 ## Output contract
 
-Lead with the conclusion and keep only the sections that have content. Order:
+Lead with the conclusion. A brief answer needs no headings; a full, multi-part
+review uses the order below and keeps only sections that have content. Word,
+line, sentence, and bullet counts are defaults, not caps: retain the context and
+evidence needed to understand each finding without opening earlier threads.
 
-1. **Verdict** (3 lines or fewer): the review target (PR, base SHA, head SHA), the
+1. **Verdict** (aim for 3 lines): the review target (PR, base SHA, head SHA), the
    count of blocking findings, and the main risk. Use "No high-confidence
    findings" when there are none. Never say the PR is approved or risk-free.
-2. **Findings**, sorted by impact. Use Conventional Comments form, 60 words or
-   fewer each:
+2. **Findings**, sorted by impact. Use Conventional Comments form, aiming for
+   60 words each:
 
    ```
    **issue (blocking):** <subject> (`path:line`)
@@ -117,10 +120,11 @@ Lead with the conclusion and keep only the sections that have content. Order:
    <trigger -> impact, with evidence>. <fix direction>.
    ```
 
-   Lift the word budget only when a security or data-loss trace needs the steps.
+   Include the full trigger, consequence, and evidence even when they need more
+   words. State what a source establishes before linking its location.
 3. **Advisory**: up to 5 bullets, each with a label (`suggestion`, `question`,
    `nitpick`, `todo`, `thought`), a non-blocking decoration, a location, and one
-   line on the tradeoff.
+   plain sentence on the tradeoff.
 4. **Coverage**: up to 5 bullets naming missing tests. For E2E gaps, name the
    scenario, workload, fault, and assertion.
 5. **Context**: include only what applies:
@@ -133,7 +137,7 @@ Lead with the conclusion and keep only the sections that have content. Order:
 
 Inline comments to publish use the same labels: `issue`, `suggestion`, `question`,
 `nitpick`, `todo`, `praise`, plus a `(blocking)` or `(non-blocking)` decoration.
-Keep each one to 3 sentences or fewer, say why, and address the code, not the
+Aim for 3 sentences each, say why, and address the code, not the
 author. Use `praise` only when it is specific and sincere.
 
 Draft by default. Publish only after separate user authorization, revalidation of
